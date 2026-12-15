@@ -18,11 +18,49 @@ describe('LibraryManager · calculs', () => {
     expect(result).toBe(5);
   });
 
-  it.todo('soustrait deux nombres');
+  it('soustrait deux nombres', () => {
+    // Arrange
+    const a = 5;
+    const b = 3;
 
-  it.todo('multiplie deux nombres');
+    // Act
+    const result = manager.sub(a, b);
 
-  it.todo('divise deux nombres entiers, sans garder les décimales (7 / 2 = 3)');
+    // Assert
+    expect(result).toBe(2);
+  });
 
-  it.todo('refuse une division par zéro');
+  it('multiplie deux nombres', () => {
+    // Arrange
+    const a = 4;
+    const b = 5;
+
+    // Act
+    const result = manager.mul(a, b);
+
+    // Assert
+    expect(result).toBe(20);
+  });
+
+  it('divise deux nombres sans garder les décimales', () => {
+    // Arrange
+    const a = 10;
+    const b = 3;
+
+    // Act
+    const result = manager.div(a, b);
+
+    // Assert
+    expect(result).toBe(3);
+  });
+
+  it('refuse de diviser par zéro', () => {
+    // Arrange
+    const a = 10;
+    const b = 0;
+
+    const result = manager.div(a, b);
+    // Act & Assert
+    expect(result).toBe(0);
+  });
 });

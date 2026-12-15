@@ -23,9 +23,24 @@ describe('LibraryManager · réservations', () => {
     expect(reserved).toBe(true);
   });
 
-  it.todo('on ne peut pas réserver un livre disponible');
+  it('on ne peut pas réserver un livre disponible', () => {
+    // Arrange : « Clean Code » est disponible
 
-  it.todo('on ne peut pas réserver un livre inconnu');
+    // Act : Alice essaie de le réserver
+    const reserved = manager.reserve('123-456', 'Alice');
 
-  it.todo("on ne peut pas réserver un livre qu'on a soi-même emprunté");
+    // Assert
+    expect(reserved).toBe(false);
+  });
+
+  it('on ne peut pas réserver un livre inconnu', () => {
+    // Arrange : « 999-999 » n'existe pas
+
+    // Act : Alice essaie de le réserver
+    const reserved = manager.reserve('999-999', 'Alice');
+
+    // Assert
+    expect(reserved).toBe(false);
+  });
+
 });

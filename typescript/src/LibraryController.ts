@@ -35,6 +35,13 @@ export function createApp(): express.Express {
     res.json(controller.createLoan(req.body));
   });
   app.get('/users/:name/loans', (req, res) => {
+    const loans = controller.getUserLoans(req.params.name);
+
+    if (loans === null) {
+      res.status(404).json({ error: 'User not found' });
+      return;
+    }
+
     res.json(controller.getUserLoans(req.params.name));
   });
   app.get('/books', (req, res) => {

@@ -23,11 +23,47 @@ describe('LibraryManager · recherche', () => {
     expect(book?.title).toBe('Clean Code');
   });
 
-  it.todo('ne trouve aucun livre pour un ISBN inconnu');
+  it('ne trouve aucun livre pour un ISBN inconnu', () => {
+    // Arrange : au démarrage, « Clean Code » (ISBN 123-456) est dans la bibliothèque
 
-  it.todo('trouve un utilisateur grâce à son nom');
+    // Act
+    const book = manager.findBook('999-999');
 
-  it.todo('ne trouve aucun utilisateur pour un nom inconnu');
+    // Assert
+    expect(book).toBeNull();
+  });
 
-  it.todo('trouve un livre ajouté par le test');
+  it('trouve un utilisateur grâce à son nom', () => {
+    // Arrange : au démarrage, « Alice » est dans la bibliothèque
+
+    // Act
+    const user = manager.findUser('Alice');
+
+    // Assert
+    expect(user).not.toBeNull();
+    expect(user?.name).toBe('Alice');
+  });
+
+  it('ne trouve aucun utilisateur pour un nom inconnu', () => {
+    // Arrange : au démarrage, « Alice » est dans la bibliothèque
+
+    // Act
+    const user = manager.findUser('Ninja');
+
+    // Assert
+    expect(user).toBeNull();
+  })
+
+  it('trouve un livre ajouté par le test', () => {
+    // Arrange : on ajoute un livre dans la bibliothèque
+    const newBook = { isbn: '789-012', title: 'The Pragmatic Programmer', author: 'Alice', isBorrowed: false, borrow: () => {} };
+    DatabaseHelper.books.push(newBook);
+
+    // Act
+    const book = manager.findBook('789-012');
+
+    // Assert
+    expect(book).not.toBeNull();
+    expect(book?.title).toBe('The Pragmatic Programmer');
+  });
 });

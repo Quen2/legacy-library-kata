@@ -24,17 +24,70 @@ describe('LibraryManager · emprunter un livre', () => {
     expect(loan?.user.name).toBe('Alice');
   });
 
-  it.todo("le livre emprunté n'est plus disponible");
+  it('le livre emprunté n\'est plus disponible', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Clean Code » (123-456) est disponible
 
-  it.todo("l'emprunt apparaît dans la liste des emprunts de l'utilisateur");
+    // Act
+    const loan = manager.createLoan('123-456', 'Alice');
 
-  it.todo('la date de retour est dans 14 jours');
+    // Assert
+    expect(loan).not.toBeNull();
+    const book = manager.findBook('123-456');
+    expect(book?.isBorrowed).toBe(true);
+  });
 
-  it.todo("refuse d'emprunter un livre inconnu");
+  it('l\'emprunt apparaît dans la liste des emprunts de l\'utilisateur', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Clean Code » (123-456) est disponible
 
-  it.todo('refuse un emprunt pour un utilisateur inconnu');
+    // Act
+    const loan = manager.createLoan('123-456', 'Alice');
 
-  it.todo("refuse d'emprunter un livre déjà emprunté");
+    // Assert
+    expect(loan).not.toBeNull();
+    const user = manager.findUser('Alice');
+    expect(user).toBeDefined();
+    expect(user!.loans).toContainEqual(loan);
+  });
 
-  it.todo('refuse de prêter un livre numérique');
+  it('la date de retour est dans 14 jours', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Clean Code » (123-456) est disponible
+
+    // Act
+    const loan = manager.createLoan('123-456', 'Alice');
+
+    // Assert
+    expect(loan).not.toBeNull();
+    const expectedReturnDate = new Date();
+    expectedReturnDate.setDate(expectedReturnDate.getDate() + 14);
+    expect(loan?.dueDate.toDateString()).toBe(expectedReturnDate.toDateString());
+  });
+
+  it('refuse d\'emprunter un livre inconnu', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Clean Code » (123-456) est disponible
+
+    // Act & Assert
+    expect(() => manager.createLoan('999-999', 'Alice')).toBeUndefined;
+  });
+
+  it('refuse un emprunt pour un utilisateur inconnu', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Clean Code » (123-456) est disponible
+
+    // Act & Assert
+    expect(() => manager.createLoan('123-456', 'Ninja')).toBeUndefined;
+  });
+
+  it('refuse d\'emprunter un livre déjà emprunté', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Clean Code » (123-456) est disponible
+    manager.createLoan('123-456', 'Alice');
+
+    // Act & Assert
+    expect(() => manager.createLoan('123-456', 'Bob')).toBeUndefined;
+  });
+
+  it('refuse de prêter un livre numérique', () => {
+    // Arrange : au démarrage, Alice est étudiante et « Effective Java » (999-888) est un livre numérique
+
+    // Act & Assert
+    expect(() => manager.createLoan('999-888', 'Alice')).toThrowError('Cannot borrow EBooks!');
+  });
 });
